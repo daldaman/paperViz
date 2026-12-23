@@ -7,10 +7,10 @@ paperViz is a reusable engine, originally exported from Google AI Studio as a on
 ## Stack
 
 - Vite 6, React 19 (TypeScript)
-- Tailwind CSS v4, installed locally via `@tailwindcss/vite` (from Phase 1 onward — the AI Studio export shipped CDN Tailwind, which Phase 1 removes)
+- Tailwind CSS v4, installed locally via `@tailwindcss/vite`
 - `@react-three/fiber` / `@react-three/drei` / `three` (r3f scenes for the quantum/hero visuals)
 - `framer-motion` (spring-driven interactive figures)
-- `zod` (planned, from Phase 2 — content schema validation)
+- `zod` (content schema validation)
 - Git for version control
 
 ## Key Commands
@@ -19,17 +19,17 @@ paperViz is a reusable engine, originally exported from Google AI Studio as a on
 - Dev server: `npm run dev`
 - Production build: `npm run build`
 - Preview production build: `npm run preview`
-- Typecheck (available from Phase 3 onward): `npm run typecheck` (`tsc --noEmit`)
+- Typecheck: `npm run typecheck` (`tsc --noEmit`)
 
 ## Conventions
 
-- `papers/*.json` is the only per-paper content location once the content schema lands (Phase 2) — no paper-specific prose, numbers, or copy should live in component code after that point.
+- `papers/*.json` is the only per-paper content location — no paper-specific prose, numbers, or copy should live in component code.
 - Static figure assets for a paper live under `public/papers/<slug>/`.
 - Asset paths must always go through the `withBase()` helper — never reference a bare `/papers/...` path directly. The production base path is `/paperViz/`; bare absolute paths resolve in dev but 404 once deployed.
 - Never build a Tailwind class name by concatenating a JSON content value (e.g. `` `bg-${sign}-500` ``) — Tailwind's static scanner cannot see dynamically constructed class names and silently omits them from the generated CSS. Use a literal lookup table or inline styles for anything driven by JSON.
 - `node_modules` is excluded from git (`.gitignore`) and should also be excluded from OneDrive sync — this repo lives under OneDrive, and syncing `node_modules` is a known source of file-lock issues elsewhere in the portfolio (see the uv-hardlink lesson for the same problem class with Python venvs).
 - The original AI Studio export is preserved untouched at the sibling folder `../remix_-research-visualization` — this repo (`paperViz`) is a separate working copy; never edit the sibling.
-- AlphaQubit content (`papers/alphaqubit.json`, from Phase 2 onward) is a permanent regression baseline, not a demo to be deleted — structural refactors must be checked for visual parity against it.
+- AlphaQubit content (`papers/alphaqubit.json`) is a permanent regression baseline, not a demo to be deleted — structural refactors must be checked for visual parity against it.
 
 ## IMPORTANT
 
